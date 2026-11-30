@@ -6,7 +6,7 @@ Subject: [PATCH 1/1] Remove platform and architecture detection logic
 Also drop arch-specific compile and optimization flags to ensure
 packaging friendliness.
 
-Upstream-Status: Submitted [https://github.com/google/libultrahdr/pull/383]
+Upstream-Status: Backport [https://github.com/google/libultrahdr/commit/7ffee24f286b40109f73fb32c17d9d8775d6c90b]
 
 diff --git a/CMakeLists.txt b/CMakeLists.txt
 index 1111111..2222222 100644
