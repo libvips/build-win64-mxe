@@ -15,6 +15,10 @@ define $(PKG)_BUILD
     $(eval export CFLAGS += -O3)
     $(eval export CXXFLAGS += -O3)
 
+    # Normalise debug paths to keep PDBs reproducible.
+	$(eval export CFLAGS   += -ffile-prefix-map=../$($(PKG)_SUBDIR)=$(PKG))
+	$(eval export CXXFLAGS += -ffile-prefix-map=../$($(PKG)_SUBDIR)=$(PKG))
+
     # Always build as shared library, we need
     # libvips-42.dll for the language bindings.
     $(MXE_MESON_WRAPPER) \
