@@ -32,14 +32,6 @@ graphene_CHECKSUM := 2b122352dda3f68d5d561a9b628bc9ac6c0ccc7af044e6c8fa9fdd496f9
 graphene_PATCHES  := $(realpath $(sort $(wildcard $(dir $(lastword $(MAKEFILE_LIST)))/patches/graphene-[0-9]*.patch)))
 graphene_GH_CONF  := ebassi/graphene/branches/master
 
-# upstream version is 4.18.6
-gtk4_VERSION  := 4.24.2
-gtk4_CHECKSUM := 05561abc25d1b1400136bf79ab68830cb4b053d1922ae97e551b3f19755bf3cb
-gtk4_PATCHES  := $(realpath $(sort $(wildcard $(dir $(lastword $(MAKEFILE_LIST)))/patches/gtk-[0-9]*.patch)))
-gtk4_SUBDIR   := gtk-$(gtk4_VERSION)
-gtk4_FILE     := gtk-$(gtk4_VERSION).tar.xz
-gtk4_URL      := https://download.gnome.org/sources/gtk/$(call SHORT_PKG_VERSION,gtk4)/$(gtk4_FILE)
-
 # upstream version is 1.6.58
 # build from the libpng18 branch for APNG support
 # https://github.com/pnggroup/libpng/tarball/c0bb00592f6a734e2a2dff92d659b0aa95ca1d44
@@ -50,17 +42,21 @@ libpng_SUBDIR   := pnggroup-libpng-$(libpng_VERSION)
 libpng_FILE     := pnggroup-libpng-$(libpng_VERSION).tar.gz
 libpng_URL      := https://github.com/pnggroup/libpng/tarball/$(libpng_VERSION)/$(libpng_FILE)
 
+## Patches that we override with our own
+
+gtk4_PATCHES := $(realpath $(sort $(wildcard $(dir $(lastword $(MAKEFILE_LIST)))/patches/gtk-[0-9]*.patch)))
+
 ## Override sub-dependencies
 # adwaita-icon-theme:
 #  Replaced: gtk3 with gtk4
 # gtk4:
-#  Added: cc, directx-headers
+#  Added: cc
 #  Removed: libiconv, gettext, gst-plugins-bad, lzo
 # libepoxy:
 #  Removed: xorg-macros
 
 adwaita-icon-theme_DEPS := $(subst gtk3,gtk4,$(adwaita-icon-theme_DEPS))
-gtk4_DEPS               := cc meson-wrapper glib gdk-pixbuf pango fontconfig cairo libepoxy graphene directx-headers
+gtk4_DEPS               := cc meson-wrapper directx-headers glib gdk-pixbuf pango fontconfig cairo libepoxy graphene
 libepoxy_DEPS           := $(filter-out  xorg-macros,$(libepoxy_DEPS))
 
 ## Override build scripts
@@ -101,7 +97,7 @@ define libpng_BUILD
     # need to generate the configure script
     cd '$(SOURCE_DIR)' && autoreconf -fi
 
-    cd '$(BUILD_DIR)' && $(SOURCE_DIR)/configure \
+    cd '$(BUILD_DIR)' && '$(SOURCE_DIR)/configure' \
         $(MXE_CONFIGURE_OPTS)
     $(MAKE) -C '$(BUILD_DIR)' -j '$(JOBS)' $(INSTALL_STRIP_LIB) bin_PROGRAMS= sbin_PROGRAMS= noinst_PROGRAMS=
 

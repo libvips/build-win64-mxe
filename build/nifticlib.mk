@@ -11,13 +11,13 @@ $(PKG)_DEPS     := cc zlib
 # build without NIFTI-2 support, as that's still experimental
 # nifticdf library is not used by libvips, so don't build that either
 define $(PKG)_BUILD
-    cd '$(BUILD_DIR)' && '$(TARGET)-cmake' \
+    cd '$(BUILD_DIR)' && $(TARGET)-cmake \
         -DCMAKE_BUILD_TYPE=MinSizeRel \
         -DUSE_NIFTI2_CODE=OFF \
         -DUSE_NIFTICDF_CODE=OFF \
         -DNIFTI_BUILD_TESTING=OFF \
         -DNIFTI_INSTALL_NO_DOCS=ON \
         '$(SOURCE_DIR)'
-    $(MAKE) -C '$(BUILD_DIR)' -j $(JOBS)
+    $(MAKE) -C '$(BUILD_DIR)' -j '$(JOBS)'
     $(MAKE) -C '$(BUILD_DIR)' -j 1 $(subst -,/,$(INSTALL_STRIP_LIB))
 endef

@@ -2,14 +2,6 @@ $(info [overrides]   $(lastword $(MAKEFILE_LIST)))
 
 ## Update dependencies
 
-# upstream version is 3.7.1
-libffi_VERSION  := 3.8.2
-libffi_CHECKSUM := a699fda2b090c4b46cb79cf60c4dacfce480eb05742c0de66acf3af174a47f92
-libffi_PATCHES  := $(realpath $(sort $(wildcard $(dir $(lastword $(MAKEFILE_LIST)))/patches/libffi-[0-9]*.patch)))
-libffi_SUBDIR   := libffi-$(libffi_VERSION)
-libffi_FILE     := libffi-$(libffi_VERSION).tar.gz
-libffi_URL      := https://github.com/libffi/libffi/releases/download/v$(libffi_VERSION)/$(libffi_FILE)
-
 # upstream version is 1.5.23
 # cannot use GH_CONF:
 # matio_GH_CONF  := tbeu/matio/releases,v
@@ -44,49 +36,11 @@ librsvg_SUBDIR   := librsvg-$(librsvg_VERSION)
 librsvg_FILE     := librsvg-$(librsvg_VERSION).tar.xz
 librsvg_URL      := https://download.gnome.org/sources/librsvg/$(call SHORT_PKG_VERSION,librsvg)/$(librsvg_FILE)
 
-# upstream version is 2.90.1
-glib_VERSION  := 2.91.0
-glib_CHECKSUM := f1bd54b70a58aabd408adf9bb48c5e9e2dfa7894c4c5be26ba508f088a704dcf
-glib_PATCHES  := $(realpath $(sort $(wildcard $(dir $(lastword $(MAKEFILE_LIST)))/patches/glib-[0-9]*.patch)))
-glib_SUBDIR   := glib-$(glib_VERSION)
-glib_FILE     := glib-$(glib_VERSION).tar.xz
-glib_URL      := https://download.gnome.org/sources/glib/$(call SHORT_PKG_VERSION,glib)/$(glib_FILE)
-
-# upstream version is 2.9.0
-expat_VERSION  := 2.11.0
-expat_CHECKSUM := 61e7614b602201c28a189dafee78f5bceaee192bbde46a930752ff09cf5542fa
-expat_PATCHES  := $(realpath $(sort $(wildcard $(dir $(lastword $(MAKEFILE_LIST)))/patches/expat-[0-9]*.patch)))
-expat_SUBDIR   := expat-$(expat_VERSION)
-expat_FILE     := expat-$(expat_VERSION).tar.xz
-expat_URL      := https://github.com/libexpat/libexpat/releases/download/R_$(subst .,_,$(expat_VERSION))/$(expat_FILE)
-
 # upstream version is 0.6.22
 libexif_VERSION  := 0.6.26
 libexif_CHECKSUM := 4a055ed6575e61ca46c3172be3c753cc16c9becd0f99ec71d58dd0e471476c0c
 libexif_PATCHES  := $(realpath $(sort $(wildcard $(dir $(lastword $(MAKEFILE_LIST)))/patches/libexif-[0-9]*.patch)))
 libexif_GH_CONF  := libexif/libexif/releases,v,,,,.tar.xz
-
-# upstream version is 2.19.1
-# cannot use GH_CONF:
-# lcms_GH_CONF  := mm2/Little-CMS,lcms
-lcms_VERSION  := 2.20
-lcms_CHECKSUM := 18ff5504fa9cc8a2b1f3591180d90ead16c8a2ea78e530523b46eab70e1ca6b9
-lcms_PATCHES  := $(realpath $(sort $(wildcard $(dir $(lastword $(MAKEFILE_LIST)))/patches/lcms-[0-9]*.patch)))
-lcms_SUBDIR   := lcms2-$(lcms_VERSION)
-lcms_FILE     := lcms2-$(lcms_VERSION).tar.gz
-lcms_URL      := https://github.com/mm2/Little-CMS/releases/download/lcms$(lcms_VERSION)/$(lcms_FILE)
-
-# upstream version is 15.0.0
-harfbuzz_VERSION  := 15.2.0
-harfbuzz_CHECKSUM := e2ec49090744383cdbe7df808c1cedaafba06a97be8dc4211fe546ba585f12cb
-harfbuzz_PATCHES  := $(realpath $(sort $(wildcard $(dir $(lastword $(MAKEFILE_LIST)))/patches/harfbuzz-[0-9]*.patch)))
-harfbuzz_GH_CONF  := harfbuzz/harfbuzz/releases,,,,,.tar.xz
-
-# upstream version is 1.3.2
-zlib_VERSION  := 1.4
-zlib_CHECKSUM := 4f11c512053d7bab8d9e9b89bde3575add3e4c50a383b42ef6cb837035fc5a7c
-zlib_PATCHES  := $(realpath $(sort $(wildcard $(dir $(lastword $(MAKEFILE_LIST)))/patches/zlib-[0-9]*.patch)))
-zlib_GH_CONF  := madler/zlib/releases,v,,,,.tar.xz
 
 # upstream version is 4.6.3
 cfitsio_VERSION  := 4.7.0
@@ -96,15 +50,7 @@ cfitsio_SUBDIR   := cfitsio-$(cfitsio_VERSION)
 cfitsio_FILE     := cfitsio-$(cfitsio_VERSION).tar.gz
 cfitsio_URL      := https://heasarc.gsfc.nasa.gov/FTP/software/fitsio/c/$(cfitsio_FILE)
 
-# upstream version is 2.18.3
-fontconfig_VERSION  := 2.18.4
-fontconfig_CHECKSUM := 95013637eff5f81d4871dd16cd098c273264c16d0f9f0b27cc43b81b2794bee3
-fontconfig_PATCHES  := $(realpath $(sort $(wildcard $(dir $(lastword $(MAKEFILE_LIST)))/patches/fontconfig-[0-9]*.patch)))
-fontconfig_SUBDIR   := fontconfig-$(fontconfig_VERSION)
-fontconfig_FILE     := fontconfig-$(fontconfig_VERSION).tar.xz
-fontconfig_URL      := https://gitlab.freedesktop.org/api/v4/projects/890/packages/generic/fontconfig/$(fontconfig_VERSION)/$(fontconfig_FILE)
-
-# upstream version is 2.2.0
+# upstream version is 2.5.10
 # cannot use GH_CONF:
 # openexr_GH_CONF  := AcademySoftwareFoundation/openexr/releases,v
 # 3.2.0 requires libdeflate instead of zlib
@@ -140,17 +86,7 @@ fftw_SUBDIR   := fftw-$(fftw_VERSION)
 fftw_FILE     := fftw-$(fftw_VERSION).tar.gz
 fftw_URL      := http://www.fftw.org/$(fftw_FILE)
 
-# upstream version is 2.7.1
-# needed by nip4
-gsl_VERSION  := 2.8
-gsl_CHECKSUM := 6a99eeed15632c6354895b1dd542ed5a855c0f15d9ad1326c6fe2b2c9e423190
-gsl_PATCHES  := $(realpath $(sort $(wildcard $(dir $(lastword $(MAKEFILE_LIST)))/patches/gsl-[0-9]*.patch)))
-gsl_SUBDIR   := gsl-$(gsl_VERSION)
-gsl_FILE     := gsl-$(gsl_VERSION).tar.gz
-gsl_URL      := https://ftp.gnu.org/gnu/gsl/$(gsl_FILE)
-gsl_URL_2    := https://ftp.snt.utwente.nl/pub/software/gnu/gsl/$(gsl_FILE)
-
-# upstream version is 3.36.1
+# upstream version is 3.38.0
 # needed by nip4 and vipsdisp
 adwaita-icon-theme_VERSION  := 51.0
 adwaita-icon-theme_CHECKSUM := ba561cf3c96305a47179fa5605856ad695c9238ea07f7093aebd9ba80c4e323b
@@ -301,7 +237,7 @@ endef
 # building a statically linked binary
 define libffi_BUILD
     # build and install the library
-    cd '$(BUILD_DIR)' && $(SOURCE_DIR)/configure \
+    cd '$(BUILD_DIR)' && '$(SOURCE_DIR)/configure' \
         $(MXE_CONFIGURE_OPTS) \
         --disable-multi-os-directory \
         $(if $(BUILD_STATIC), \
@@ -321,7 +257,7 @@ endef
 # disable programs
 # build with --disable-nls
 define libexif_BUILD
-    cd '$(BUILD_DIR)' && $(SOURCE_DIR)/configure \
+    cd '$(BUILD_DIR)' && '$(SOURCE_DIR)/configure' \
         $(MXE_CONFIGURE_OPTS) \
         --disable-nls \
         --without-libiconv-prefix \
@@ -446,7 +382,7 @@ endef
 # suppress stray terminal window in utils with -Wl,-subsystem,windows, see:
 # https://github.com/libvips/libvips/pull/4683#issuecomment-3339022812
 define imagemagick_BUILD
-    cd '$(BUILD_DIR)' && $(SOURCE_DIR)/configure \
+    cd '$(BUILD_DIR)' && '$(SOURCE_DIR)/configure' \
         $(MXE_CONFIGURE_OPTS) \
         --without-fftw \
         --without-fontconfig \
@@ -503,7 +439,7 @@ define libraw_BUILD
     # autoreconf to get updated libtool files for clang
     cd '$(SOURCE_DIR)' && autoreconf -fi
 
-    cd '$(BUILD_DIR)' && $(SOURCE_DIR)/configure \
+    cd '$(BUILD_DIR)' && '$(SOURCE_DIR)/configure' \
         $(MXE_CONFIGURE_OPTS) \
         --disable-examples \
         --disable-openmp \
@@ -582,7 +518,7 @@ endef
 # Poppler doesn't support building with -DCMAKE_BUILD_TYPE=MinSizeRel
 # disable HarfBuzz support (as it requires -DFONT_CONFIGURATION=fontconfig)
 define poppler_BUILD
-    cd '$(BUILD_DIR)' && '$(TARGET)-cmake' \
+    cd '$(BUILD_DIR)' && $(TARGET)-cmake \
         -DENABLE_LIBTIFF=ON \
         -DENABLE_LIBPNG=ON \
         -DENABLE_GLIB=ON \
@@ -615,7 +551,7 @@ endef
 
 # the zlib configure is a bit basic, so we'll use cmake
 define zlib_BUILD
-    cd '$(BUILD_DIR)' && '$(TARGET)-cmake' \
+    cd '$(BUILD_DIR)' && $(TARGET)-cmake \
         -DCMAKE_BUILD_TYPE=MinSizeRel \
         -DZLIB_BUILD_TESTING=OFF \
         -DZLIB_BUILD_SHARED=$(CMAKE_SHARED_BOOL) \
@@ -661,7 +597,7 @@ endef
 
 # disable unneeded loaders
 define libwebp_BUILD
-    cd '$(BUILD_DIR)' && $(SOURCE_DIR)/configure \
+    cd '$(BUILD_DIR)' && '$(SOURCE_DIR)/configure' \
         $(MXE_CONFIGURE_OPTS) \
         --disable-gl \
         --disable-sdl \
@@ -706,7 +642,7 @@ endef
 
 define matio_BUILD
     # https://github.com/tbeu/matio/issues/78 for ac_cv_va_copy
-    cd '$(BUILD_DIR)' && $(SOURCE_DIR)/configure \
+    cd '$(BUILD_DIR)' && '$(SOURCE_DIR)/configure' \
         $(MXE_CONFIGURE_OPTS) \
         ac_cv_va_copy=C99
     $(MAKE) -C '$(BUILD_DIR)' -j '$(JOBS)' $(MXE_DISABLE_CRUFT)
@@ -731,7 +667,7 @@ endef
 
 # Only build libarchive with zlib support
 define libarchive_BUILD
-    cd '$(BUILD_DIR)' && $(SOURCE_DIR)/configure \
+    cd '$(BUILD_DIR)' && '$(SOURCE_DIR)/configure' \
         $(MXE_CONFIGURE_OPTS) \
         --without-bz2lib \
         --without-libb2 \
@@ -780,7 +716,7 @@ endef
 # build statically
 # disable tests
 define imath_BUILD
-    cd '$(BUILD_DIR)' && '$(TARGET)-cmake' \
+    cd '$(BUILD_DIR)' && $(TARGET)-cmake \
         -DCMAKE_BUILD_TYPE=MinSizeRel \
         -DBUILD_SHARED_LIBS=OFF \
         -DBUILD_TESTING=OFF \
@@ -835,7 +771,7 @@ endef
 
 # build with --disable-load-extension and --disable-rpath
 define sqlite_BUILD
-    cd '$(BUILD_DIR)' && $(SOURCE_DIR)/configure \
+    cd '$(BUILD_DIR)' && '$(SOURCE_DIR)/configure' \
         --host='$(TARGET)' \
         --build='$(BUILD)' \
         --prefix='$(PREFIX)/$(TARGET)' \

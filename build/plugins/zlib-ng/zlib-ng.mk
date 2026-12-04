@@ -9,7 +9,7 @@ $(PKG)_GH_CONF  := zlib-ng/zlib-ng/tags
 $(PKG)_DEPS     := cc
 
 define $(PKG)_BUILD
-    cd '$(BUILD_DIR)' && '$(TARGET)-cmake' \
+    cd '$(BUILD_DIR)' && $(TARGET)-cmake \
         -DCMAKE_BUILD_TYPE=MinSizeRel \
         -DBUILD_TESTING=OFF \
         -DZLIB_COMPAT=ON \

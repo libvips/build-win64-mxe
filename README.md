@@ -96,7 +96,7 @@ Same as libvips-web + these extra dependencies:
 | [cfitsio]       | 4.7.0      | BSD-like                                                     |
 | [fftw]          | 3.3.11     | GPLv2                                                        |
 | [imagemagick]   | 7.1.2-36   | [ImageMagick License] (Apache-2.0-like)                      |
-| [imath]         | 3.2.2      | BSD 3-Clause                                                 |
+| [imath]         | 3.2.3      | BSD 3-Clause                                                 |
 | [libdicom]      | 1.3.0      | MIT License                                                  |
 | [libjxl]        | 0.13.0     | BSD 3-Clause                                                 |
 | [libraw]        | 0.22.3     | LGPL-2.1-only                                                |
@@ -107,7 +107,7 @@ Same as libvips-web + these extra dependencies:
 | [openslide]     | 4.0.1      | LGPL-2.1-only                                                |
 | [poppler]       | 26.11.0    | GPLv2                                                        |
 | [sqlite]        | 3.54.1     | Public domain                                                |
-| [zstd]          | 1.5.7      | BSD 3-Clause                                                 |
+| [zstd]          | 1.6.0      | BSD 3-Clause                                                 |
 
 [brotli]: https://github.com/google/brotli
 [cfitsio]: https://github.com/HEASARC/cfitsio
