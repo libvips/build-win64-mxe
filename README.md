@@ -30,7 +30,7 @@ Run the top-level [build script](build.sh) with the `--help` parameter for help.
 | [lcms]          | 2.20       | MIT License                                                  |
 | [libarchive]    | 3.8.11     | BSD 2-Clause                                                 |
 | [libexif]       | 0.6.26     | LGPLv3                                                       |
-| [libffi]        | 3.8.2      | MIT License                                                  |
+| [libffi]        | 3.8.3      | MIT License                                                  |
 | [libheif]       | 1.23.7     | LGPLv3                                                       |
 | [libimagequant] | 2.4.1[^1]  | BSD 2-Clause                                                 |
 | [libpng]        | 1.6.59     | [libpng License version 2]                                   |
@@ -41,7 +41,7 @@ Run the top-level [build script](build.sh) with the `--help` parameter for help.
 | [libwebp]       | 1.6.0      | New BSD License                                              |
 | [libxml2]       | 2.15.4     | MIT License                                                  |
 | [mozjpeg]       | [0826579]  | [zlib License, IJG License, BSD 3-Clause]                    |
-| [pango]         | 1.58.2     | LGPLv3                                                       |
+| [pango]         | 1.59.0     | LGPLv3                                                       |
 | [pixman]        | 0.46.4     | MIT License                                                  |
 | [proxy-libintl] | 0.5        | LGPLv3                                                       |
 | [zlib-ng]       | 2.3.3      | [zlib-ng License]                                            |
@@ -105,7 +105,7 @@ Same as libvips-web + these extra dependencies:
 | [openexr]       | 3.1.13     | BSD 3-Clause                                                 |
 | [openjpeg]      | 2.5.4      | BSD 2-Clause                                                 |
 | [openslide]     | 4.0.1      | LGPL-2.1-only                                                |
-| [poppler]       | 26.11.0    | GPLv2                                                        |
+| [poppler]       | 26.12.0    | GPLv2                                                        |
 | [sqlite]        | 3.54.1     | Public domain                                                |
 | [zstd]          | 1.6.0      | BSD 3-Clause                                                 |
 

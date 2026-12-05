@@ -6,7 +6,7 @@ Subject: [PATCH 1/1] meson: make generated marshal code reproducible
 Skip source location comments to help ensure reproducible builds, as
 build paths can vary between builds.
 
-Upstream-Status: Submitted [https://github.com/libvips/libvips/pull/5369]
+Upstream-Status: Backport [https://github.com/libvips/libvips/commit/700c1cf7335a774445623d1e83536343b540c986]
 
 diff --git a/libvips/iofuncs/meson.build b/libvips/iofuncs/meson.build
 index 1111111..2222222 100644

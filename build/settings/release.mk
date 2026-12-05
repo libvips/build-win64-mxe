@@ -14,7 +14,7 @@ MXE_TMP := /var/tmp
 # Optimise for binary size (-Os).
 TARGET_CFLAGS   := -Os -g -gcodeview -fdata-sections -ffunction-sections
 TARGET_CXXFLAGS := -Os -g -gcodeview -fdata-sections -ffunction-sections
-TARGET_LDFLAGS  := -Wl,--pdb= -Wl,--gc-sections -Wl,-s
+TARGET_LDFLAGS  := -Wl,--pdb=,--gc-sections,-s
 
 # Avoid embedding build-specific paths in PDBs, see:
 # https://reproducible-builds.org/docs/build-path/
@@ -22,8 +22,7 @@ TARGET_LDFLAGS  := -Wl,--pdb= -Wl,--gc-sections -Wl,-s
 # https://github.com/mstorsjo/llvm-mingw/issues/368#issuecomment-1711217947
 TARGET_CFLAGS   += -gno-codeview-command-line -ffile-compilation-dir=.
 TARGET_CXXFLAGS += -gno-codeview-command-line -ffile-compilation-dir=.
-TARGET_LDFLAGS  += -Wl,-Xlink=/pdbaltpath:%_PDB%
-TARGET_LDFLAGS  += -Wl,-Xlink=/pdbsourcepath:X:/fake/prefix
+TARGET_LDFLAGS  += -Wl,-Xlink=/pdbaltpath:%_PDB%,-Xlink=/pdbsourcepath:X:/fake/build
 
 # Special flags for Rust.
 export CARGO_PROFILE_RELEASE_DEBUG         := false
