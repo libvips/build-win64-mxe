@@ -775,11 +775,13 @@ endef
 
 # Disable tests and tools
 # Strip during install if needed
+# Exclude builtin Brotli dictionary (see https://github.com/emscripten-core/emscripten/issues/9960)
 define brotli_BUILD
     cd '$(BUILD_DIR)' && $(TARGET)-cmake \
         -DCMAKE_BUILD_TYPE=MinSizeRel \
         -DBROTLI_DISABLE_TESTS=ON \
         -DBROTLI_BUILD_TOOLS=OFF \
+        -DCMAKE_C_FLAGS='$(CFLAGS) -DBROTLI_EXTERNAL_DICTIONARY_DATA' \
         '$(SOURCE_DIR)'
     $(MAKE) -C '$(BUILD_DIR)' -j '$(JOBS)'
     $(MAKE) -C '$(BUILD_DIR)' -j 1 $(subst -,/,$(INSTALL_STRIP_LIB))
