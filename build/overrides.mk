@@ -674,6 +674,7 @@ endef
 define libxml2_BUILD
     $(MXE_MESON_WRAPPER) \
         -Dminimum=true \
+        -Dthreads=enabled \
         $(PKG_MESON_OPTS) \
         '$(SOURCE_DIR)' \
         '$(BUILD_DIR)'
