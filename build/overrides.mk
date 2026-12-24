@@ -776,11 +776,13 @@ endef
 
 # Disable tests and tools
 # Strip during install if needed
+# Compile with -DBROTLI_STATIC_INIT=1 to reduce binary size
 define brotli_BUILD
     cd '$(BUILD_DIR)' && $(TARGET)-cmake \
         -DCMAKE_BUILD_TYPE=MinSizeRel \
         -DBROTLI_DISABLE_TESTS=ON \
         -DBROTLI_BUILD_TOOLS=OFF \
+        -DCMAKE_C_FLAGS='$(CFLAGS) -DBROTLI_STATIC_INIT=1' \
         '$(SOURCE_DIR)'
     $(MAKE) -C '$(BUILD_DIR)' -j '$(JOBS)'
     $(MAKE) -C '$(BUILD_DIR)' -j 1 $(subst -,/,$(INSTALL_STRIP_LIB))
