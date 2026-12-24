@@ -24,17 +24,17 @@ Run the top-level [build script](build.sh) with the `--help` parameter for help.
 | [fontconfig]    | 2.18.4     | [fontconfig License] (BSD-like)                              |
 | [freetype]      | 2.15.0     | [freetype License] (BSD-like)                                |
 | [fribidi]       | 1.0.18     | LGPLv3                                                       |
-| [glib]          | 2.91.0     | LGPLv3                                                       |
+| [glib]          | 2.91.1     | LGPLv3                                                       |
 | [harfbuzz]      | 15.2.0     | MIT License                                                  |
 | [highway]       | 1.4.0      | BSD 3-Clause                                                 |
 | [lcms]          | 2.20       | MIT License                                                  |
-| [libarchive]    | 3.8.11     | BSD 2-Clause                                                 |
+| [libarchive]    | 3.8.12     | BSD 2-Clause                                                 |
 | [libexif]       | 0.6.26     | LGPLv3                                                       |
 | [libffi]        | 3.8.3      | MIT License                                                  |
 | [libheif]       | 1.23.7     | LGPLv3                                                       |
 | [libimagequant] | 2.4.1[^1]  | BSD 2-Clause                                                 |
 | [libpng]        | 1.6.59     | [libpng License version 2]                                   |
-| [librsvg]       | 2.63.4     | LGPLv3                                                       |
+| [librsvg]       | 2.63.5     | LGPLv3                                                       |
 | [libtiff]       | 4.7.2      | [libtiff License] (BSD-like)                                 |
 | [libultrahdr]   | 2.0.2      | MIT License                                                  |
 | [libvips]       | 8.19.0     | LGPLv3                                                       |
@@ -93,9 +93,9 @@ Same as libvips-web + these extra dependencies:
 | Dependency      | Version    | Used under the terms of                                      |
 |-----------------|------------|--------------------------------------------------------------|
 | [brotli]        | 1.2.1      | MIT License                                                  |
-| [cfitsio]       | 4.7.0      | BSD-like                                                     |
+| [cfitsio]       | 4.8.0      | BSD-like                                                     |
 | [fftw]          | 3.3.11     | GPLv2                                                        |
-| [imagemagick]   | 7.1.2-36   | [ImageMagick License] (Apache-2.0-like)                      |
+| [imagemagick]   | 7.1.2-38   | [ImageMagick License] (Apache-2.0-like)                      |
 | [imath]         | 3.2.3      | BSD 3-Clause                                                 |
 | [libdicom]      | 1.3.0      | MIT License                                                  |
 | [libjxl]        | 0.13.0     | BSD 3-Clause                                                 |
@@ -142,7 +142,7 @@ In that case, the following version of libjpeg-turbo is built:
 
 | Dependency      | Version    | Used under the terms of                                      |
 |-----------------|------------|--------------------------------------------------------------|
-| [libjpeg-turbo] | 3.2.1      | [zlib License, IJG License]                                  |
+| [libjpeg-turbo] | 3.2.2      | [zlib License, IJG License]                                  |
 
 [libjpeg-turbo]: https://github.com/libjpeg-turbo/libjpeg-turbo
 [zlib License, IJG License]: https://github.com/libjpeg-turbo/libjpeg-turbo/blob/main/LICENSE.md
