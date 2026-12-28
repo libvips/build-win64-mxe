@@ -1,7 +1,7 @@
 $(PLUGIN_HEADER)
 
 # Nightly build, skip checksum verification
-SKIP_CHECKSUM := $(true)
+vips_SKIP_CHECKSUM := $(true)
 
 vips_VERSION  := $(GIT_COMMIT)
 vips_GH_CONF  := libvips/libvips/branches/master

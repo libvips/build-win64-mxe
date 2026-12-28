@@ -3,13 +3,12 @@ $(PKG)_WEBSITE   = $(vips_WEBSITE)
 $(PKG)_DESCR     = $(vips_DESCR)
 $(PKG)_IGNORE    = $(vips_IGNORE)
 $(PKG)_VERSION   = $(vips_VERSION)
-$(PKG)_CHECKSUM  = $(vips_CHECKSUM)
 $(PKG)_PATCHES   = $(vips_PATCHES)
 $(PKG)_SUBDIR    = $(vips_SUBDIR)
 $(PKG)_FILE      = $(vips_FILE)
-$(PKG)_URL       = $(vips_URL)
 $(PKG)_DEPS     := $(vips_DEPS) imagemagick matio openexr cfitsio \
                    nifticlib poppler fftw openslide libjxl libraw
+$(PKG)_OO_DEPS  := vips
 
 define $(PKG)_PRE_CONFIGURE
     # Copy some files to the packaging directory
@@ -77,5 +76,5 @@ endef
 define $(PKG)_BUILD
     $($(PKG)_PRE_CONFIGURE)
 
-    $(vips_BUILD)
+    $(vips_BUILD_COMMON)
 endef
