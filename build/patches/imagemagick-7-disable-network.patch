@@ -39,7 +39,7 @@ index 1111111..2222222 100644
  subdir = .
  ACLOCAL_M4 = $(top_srcdir)/aclocal.m4
  am__aclocal_m4_deps = $(top_srcdir)/m4/ax_c___attribute__.m4 \
-@@ -1875,7 +1873,7 @@ coders_uil_la_LINK = $(LIBTOOL) $(AM_V_lt) --tag=CC $(AM_LIBTOOLFLAGS) \
+@@ -1877,7 +1875,7 @@ coders_uil_la_LINK = $(LIBTOOL) $(AM_V_lt) --tag=CC $(AM_LIBTOOLFLAGS) \
  @WITH_MODULES_TRUE@am_coders_uil_la_rpath = -rpath $(codersdir)
  coders_url_la_DEPENDENCIES = $(MAGICKCORE_LIBS) $(am__DEPENDENCIES_1) \
  	$(am__DEPENDENCIES_1) $(am__DEPENDENCIES_1) \
@@ -48,7 +48,7 @@ index 1111111..2222222 100644
  am_coders_url_la_OBJECTS = coders/url_la-url.lo
  coders_url_la_OBJECTS = $(am_coders_url_la_OBJECTS)
  coders_url_la_LINK = $(LIBTOOL) $(AM_V_lt) --tag=CC $(AM_LIBTOOLFLAGS) \
-@@ -3669,7 +3667,7 @@ MODULECOMMONCPPFLAGS = $(AM_CPPFLAGS)
+@@ -3692,7 +3690,7 @@ MODULECOMMONCPPFLAGS = $(AM_CPPFLAGS)
  DISTCHECK_CONFIGURE_FLAGS = $(DISTCHECK_CONFIG_FLAGS)
  DISTCLEANFILES = _configs.sed MagickCore/magick-baseconfig.h
  CLEANFILES = $(MAGICKWAND_CLEANFILES) $(MAGICKPP_CLEANFILES) \
@@ -57,7 +57,7 @@ index 1111111..2222222 100644
  
  # Binary scripts
  bin_SCRIPTS = \
-@@ -5215,8 +5213,7 @@ coders_uil_la_LIBADD = $(MAGICKCORE_LIBS)
+@@ -5238,8 +5236,7 @@ coders_uil_la_LIBADD = $(MAGICKCORE_LIBS)
  coders_url_la_SOURCES = coders/url.c
  coders_url_la_CPPFLAGS = $(MAGICK_CODER_CPPFLAGS)
  coders_url_la_LDFLAGS = $(MODULECOMMONFLAGS)
@@ -67,7 +67,7 @@ index 1111111..2222222 100644
  
  # UYVY coder module
  coders_uyvy_la_SOURCES = coders/uyvy.c
-@@ -5369,13 +5366,11 @@ MAGICKCORE_LIBS = MagickCore/libMagickCore-@MAGICK_MAJOR_VERSION@.@MAGICK_ABI_SU
+@@ -5392,13 +5389,11 @@ MAGICKCORE_LIBS = MagickCore/libMagickCore-@MAGICK_MAJOR_VERSION@.@MAGICK_ABI_SU
  @WITH_MODULES_FALSE@MagickCore_libMagickCore_@MAGICK_MAJOR_VERSION@_@MAGICK_ABI_SUFFIX@_la_SOURCES = $(MAGICKCORE_BASE_SRCS) $(MAGICKCORE_PLATFORM_SRCS) $(MAGICKCORE_CODER_SRCS) $(MAGICKCORE_FILTER_SRCS)
  @WITH_MODULES_TRUE@MagickCore_libMagickCore_@MAGICK_MAJOR_VERSION@_@MAGICK_ABI_SUFFIX@_la_SOURCES = $(MAGICKCORE_BASE_SRCS) $(MAGICKCORE_PLATFORM_SRCS)
  @WITH_MODULES_FALSE@MagickCore_libMagickCore_@MAGICK_MAJOR_VERSION@_@MAGICK_ABI_SUFFIX@_la_LIBADD =  \
@@ -102,16 +102,16 @@ diff --git a/coders/url.c b/coders/url.c
 index 1111111..2222222 100644
 --- a/coders/url.c
 +++ b/coders/url.c
-@@ -60,7 +60,7 @@
- #include "MagickCore/resource_.h"
+@@ -62,7 +62,7 @@
  #include "MagickCore/string_.h"
  #include "MagickCore/utility.h"
+ #include "MagickCore/utility-private.h"
 -#if defined(MAGICKCORE_WINDOWS_SUPPORT)
 +#if defined(MAGICKCORE_WINDOWS_SUPPORT) && !defined(__MINGW32__)
  #  include <urlmon.h>
  #  if !defined(__MINGW32__)
  #    pragma comment(lib, "urlmon.lib")
-@@ -94,7 +94,7 @@
+@@ -96,7 +96,7 @@
  %
  */
  
@@ -120,7 +120,16 @@ index 1111111..2222222 100644
  static Image *InvokeURLDelegate(ImageInfo *read_info,Image *image,
    const char *delegate,ExceptionInfo *exception)
  {
-@@ -147,7 +147,7 @@ static Image *ReadURLImage(const ImageInfo *image_info,ExceptionInfo *exception)
+@@ -135,7 +135,7 @@ static Image *ReadURLImage(const ImageInfo *image_info,ExceptionInfo *exception)
+   ImageInfo
+     *read_info;
+ 
+-#if defined(MAGICKCORE_WINDOWS_SUPPORT)
++#if defined(MAGICKCORE_WINDOWS_SUPPORT) && !defined(__MINGW32__)
+   char
+     filename[MagickPathExtent];
+ 
+@@ -157,7 +157,7 @@ static Image *ReadURLImage(const ImageInfo *image_info,ExceptionInfo *exception)
    image=AcquireImage(image_info,exception);
    read_info=CloneImageInfo(image_info);
    SetImageInfoBlob(read_info,(void *) NULL,0);
@@ -129,16 +138,16 @@ index 1111111..2222222 100644
    if (LocaleCompare(read_info->magick,"http") == 0)
      {
        images=InvokeURLDelegate(read_info,image,"http:decode",exception);
-@@ -190,7 +190,7 @@ static Image *ReadURLImage(const ImageInfo *image_info,ExceptionInfo *exception)
-   LocaleLower(filename);
-   (void) ConcatenateMagickString(filename,image_info->filename,
-     MagickPathExtent);
+@@ -192,7 +192,7 @@ static Image *ReadURLImage(const ImageInfo *image_info,ExceptionInfo *exception)
+       image=DestroyImage(image);
+       return(GetFirstImageInList(images));
+     }
 -#if defined(MAGICKCORE_WINDOWS_SUPPORT)
 +#if defined(MAGICKCORE_WINDOWS_SUPPORT) && !defined(__MINGW32__)
-   (void) fclose(file);
-   if (URLDownloadToFile(NULL,filename,read_info->filename,0,NULL) != S_OK)
+   unique_file=AcquireUniqueFileResource(read_info->filename);
+   if (unique_file == -1)
      {
-@@ -260,7 +260,7 @@ ModuleExport size_t RegisterURLImage(void)
+@@ -285,7 +285,7 @@ ModuleExport size_t RegisterURLImage(void)
    entry->format_type=ImplicitFormatType;
    (void) RegisterMagickInfo(entry);
    entry=AcquireMagickInfo("URL","FTP","Uniform Resource Locator (ftp://)");

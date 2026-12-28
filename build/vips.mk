@@ -10,8 +10,10 @@ $(PKG)_SUBDIR   := $(PKG)-$(firstword $(subst -, ,$($(PKG)_VERSION)))
 $(PKG)_DEPS     := cc meson-wrapper libwebp librsvg glib pango libarchive \
                    libjpeg-turbo tiff lcms libexif libheif \
                    libimagequant highway cgif uhdr libjxl
+$(PKG)_TYPE     := source-only
 
-define $(PKG)_BUILD
+# Common build implementation.
+define $(PKG)_BUILD_COMMON
     $(eval export CFLAGS += -O3)
     $(eval export CXXFLAGS += -O3)
 

@@ -1,5 +1,6 @@
 FROM docker.io/library/buildpack-deps:trixie
 
+ARG DEBIAN_FRONTEND=noninteractive
 RUN \
   apt-get update && \
   apt-get install -qqy --no-install-recommends \
@@ -11,7 +12,7 @@ RUN \
     gtk-update-icon-cache
 
 WORKDIR /usr/local
-RUN git clone -b llvm-mingw-20261204 --single-branch https://github.com/kleisauke/mxe.git
+RUN git clone -b llvm-mingw-20261228 --single-branch https://github.com/kleisauke/mxe.git
 
 WORKDIR /usr/local/mxe
 

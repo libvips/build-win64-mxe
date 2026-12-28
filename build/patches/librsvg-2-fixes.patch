@@ -72,9 +72,9 @@ diff --git a/Cargo.lock b/Cargo.lock
 index 1111111..2222222 100644
 --- a/Cargo.lock
 +++ b/Cargo.lock
-@@ -487,12 +487,6 @@ version = "1.1.1"
+@@ -482,12 +482,6 @@ version = "1.1.2"
  source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "1c133bc6a41be0d194c306b5506d15e6feeea7b1d6604bd3f8310dfb2ca96486"
+ checksum = "e0921b3876b3a1df8a1c9f912e7f94342458022c2e84288015893d83c4d62a79"
  
 -[[package]]
 -name = "color_quant"
@@ -84,9 +84,9 @@ index 1111111..2222222 100644
 -
  [[package]]
  name = "colorchoice"
- version = "1.0.5"
-@@ -1001,16 +995,6 @@ dependencies = [
-  "rand_core",
+ version = "1.0.6"
+@@ -967,16 +961,6 @@ dependencies = [
+  "wasm-bindgen",
  ]
  
 -[[package]]
@@ -101,8 +101,8 @@ index 1111111..2222222 100644
 -
  [[package]]
  name = "gio"
- version = "0.22.10"
-@@ -1346,10 +1330,7 @@ checksum = "85ab80394333c02fe689eaf900ab500fbd0c2213da414687ebf995a65d5a6104"
+ version = "0.22.11"
+@@ -1312,10 +1296,7 @@ checksum = "85ab80394333c02fe689eaf900ab500fbd0c2213da414687ebf995a65d5a6104"
  dependencies = [
   "bytemuck",
   "byteorder-lite",
@@ -113,15 +113,15 @@ index 1111111..2222222 100644
   "moxcms",
   "mp4parse",
   "num-traits",
-@@ -1358,16 +1339,6 @@ dependencies = [
+@@ -1324,16 +1305,6 @@ dependencies = [
   "zune-jpeg",
  ]
  
 -[[package]]
 -name = "image-webp"
--version = "0.2.4"
+-version = "0.2.5"
 -source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "525e9ff3e1a4be2fbea1fdf0e98686a6d98b4d8f937e1bf7402245af1909e8c3"
+-checksum = "7c8d2831f3eb9706eeac62164959a288f12c047a3c53b353c6c00d5d60eb5c7f"
 -dependencies = [
 - "byteorder-lite",
 - "quick-error 2.0.1",
@@ -129,8 +129,8 @@ index 1111111..2222222 100644
 -
  [[package]]
  name = "indexmap"
- version = "2.14.2"
-@@ -1692,7 +1663,7 @@ dependencies = [
+ version = "2.15.0"
+@@ -1656,7 +1627,7 @@ dependencies = [
   "stringprep",
   "thiserror",
   "time",
@@ -139,7 +139,7 @@ index 1111111..2222222 100644
  ]
  
  [[package]]
-@@ -3153,12 +3124,6 @@ dependencies = [
+@@ -3116,12 +3087,6 @@ dependencies = [
   "string_cache_codegen",
  ]
  
