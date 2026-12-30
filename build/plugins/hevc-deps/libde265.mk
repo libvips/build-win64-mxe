@@ -1,5 +1,5 @@
 PKG             := libde265
-$(PKG)_WEBSITE  := https://www.libde265.org/
+$(PKG)_WEBSITE  := https://github.com/strukturag/libde265
 $(PKG)_DESCR    := Open h.265 video codec implementation.
 $(PKG)_IGNORE   :=
 $(PKG)_VERSION  := 1.1.3

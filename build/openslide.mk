@@ -1,5 +1,5 @@
 PKG             := openslide
-$(PKG)_WEBSITE  := https://openslide.org/
+$(PKG)_WEBSITE  := https://github.com/openslide/openslide
 $(PKG)_DESCR    := C library for reading virtual slide images.
 $(PKG)_IGNORE   :=
 $(PKG)_VERSION  := 4.0.1

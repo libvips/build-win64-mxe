@@ -1,5 +1,5 @@
 PKG             := vips
-$(PKG)_WEBSITE  := https://libvips.github.io/libvips/
+$(PKG)_WEBSITE  := https://github.com/libvips/libvips
 $(PKG)_DESCR    := A fast image processing library with low memory needs.
 $(PKG)_IGNORE   :=
 $(PKG)_VERSION  := 8.19.0

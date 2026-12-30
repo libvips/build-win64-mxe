@@ -206,7 +206,7 @@ fi
 # This intentionally disables the i18n features of (GNU)
 # gettext, which are probably not needed within Windows.
 # See:
-# https://github.com/frida/proxy-libintl
+# https://github.com/frida-forks/proxy-libintl
 # https://github.com/libvips/libvips/issues/1637
 plugin_dirs+=" /data/plugins/proxy-libintl"
 

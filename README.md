@@ -21,7 +21,7 @@ Run the top-level [build script](build.sh) with the `--help` parameter for help.
 | [cairo]         | 1.18.6     | Mozilla Public License 1.1                                   |
 | [cgif]          | 0.5.4      | MIT License                                                  |
 | [expat]         | 2.11.0     | MIT License                                                  |
-| [fontconfig]    | 2.18.4     | [fontconfig License] (BSD-like)                              |
+| [fontconfig]    | 2.19.0     | [fontconfig License] (BSD-like)                              |
 | [freetype]      | 2.15.0     | [freetype License] (BSD-like)                                |
 | [fribidi]       | 1.0.18     | LGPLv3                                                       |
 | [glib]          | 2.91.1     | LGPLv3                                                       |
@@ -82,7 +82,7 @@ Run the top-level [build script](build.sh) with the `--help` parameter for help.
 [zlib License, IJG License, BSD 3-Clause]: https://github.com/mozilla/mozjpeg/blob/master/LICENSE.md
 [pango]: https://gitlab.gnome.org/GNOME/pango
 [pixman]: https://gitlab.freedesktop.org/pixman/pixman
-[proxy-libintl]: https://github.com/frida/proxy-libintl
+[proxy-libintl]: https://github.com/frida-forks/proxy-libintl
 [zlib-ng]: https://github.com/zlib-ng/zlib-ng
 [zlib-ng License]: https://github.com/zlib-ng/zlib-ng/blob/develop/LICENSE.md
 
@@ -95,7 +95,7 @@ Same as libvips-web + these extra dependencies:
 | [brotli]        | 1.2.1      | MIT License                                                  |
 | [cfitsio]       | 4.8.0      | BSD-like                                                     |
 | [fftw]          | 3.3.11     | GPLv2                                                        |
-| [imagemagick]   | 7.1.2-38   | [ImageMagick License] (Apache-2.0-like)                      |
+| [imagemagick]   | 7.1.2-39   | [ImageMagick License] (Apache-2.0-like)                      |
 | [imath]         | 3.2.3      | BSD 3-Clause                                                 |
 | [libdicom]      | 1.3.0      | MIT License                                                  |
 | [libjxl]        | 0.13.0     | BSD 3-Clause                                                 |
@@ -125,7 +125,7 @@ Same as libvips-web + these extra dependencies:
 [openslide]: https://github.com/openslide/openslide
 [poppler]: https://gitlab.freedesktop.org/poppler/poppler
 [sqlite]: https://sqlite.org/
-[zstd]: https://github.com/facebook/zstd
+[zstd]: https://github.com/meta/zstd
 
 ## libjpeg-turbo
 
@@ -204,7 +204,7 @@ prebuilt binaries while it is patent-encumbered.
 | Dependency      | Version    | Used under the terms of                                      |
 |-----------------|------------|--------------------------------------------------------------|
 | [libde265]      | 1.1.3      | LGPLv3                                                       |
-| [x265]          | 4.3        | GPLv2                                                        |
+| [x265]          | 4.4        | GPLv2                                                        |
 
 [libde265]: https://github.com/strukturag/libde265
-[x265]: https://bitbucket.org/multicoreware/x265_git/wiki/Home
+[x265]: https://github.com/Multicorewareinc/x265

@@ -1,5 +1,5 @@
 PKG             := libheif
-$(PKG)_WEBSITE  := http://www.libheif.org/
+$(PKG)_WEBSITE  := https://github.com/strukturag/libheif
 $(PKG)_DESCR    := libheif is a ISO/IEC 23008-12:2017 HEIF file format decoder and encoder.
 $(PKG)_IGNORE   :=
 $(PKG)_VERSION  := 1.23.7

@@ -21,8 +21,8 @@ libarchive_FILE     := libarchive-$(libarchive_VERSION).tar.xz
 libarchive_URL      := https://github.com/libarchive/libarchive/releases/download/v$(libarchive_VERSION)/$(libarchive_FILE)
 
 # upstream version is 7.1.2-17
-imagemagick_VERSION  := 7.1.2-38
-imagemagick_CHECKSUM := 5e0a1e8bee1cf891e543e79c14e2f5debd44a40fe6badf6ae4471fdb20581038
+imagemagick_VERSION  := 7.1.2-39
+imagemagick_CHECKSUM := d768bbb8f7ff49a9c02fdeae4e04e5497073c4b81ade2c1101044701b32f9c77
 imagemagick_PATCHES  := $(realpath $(sort $(wildcard $(dir $(lastword $(MAKEFILE_LIST)))/patches/imagemagick-[0-9]*.patch)))
 imagemagick_SUBDIR   := ImageMagick-$(imagemagick_VERSION)
 imagemagick_FILE     := ImageMagick-$(imagemagick_VERSION).tar.xz
@@ -57,6 +57,14 @@ cfitsio_PATCHES  := $(realpath $(sort $(wildcard $(dir $(lastword $(MAKEFILE_LIS
 cfitsio_SUBDIR   := cfitsio-$(cfitsio_VERSION)
 cfitsio_FILE     := cfitsio-$(cfitsio_VERSION).tar.gz
 cfitsio_URL      := https://heasarc.gsfc.nasa.gov/FTP/software/fitsio/c/$(cfitsio_FILE)
+
+# upstream version is 2.18.4
+fontconfig_VERSION  := 2.19.0
+fontconfig_CHECKSUM := 726aa8ef573c08ae3a721ed537dea45070bd23f531b369a5b65034f4e3553227
+fontconfig_PATCHES  := $(realpath $(sort $(wildcard $(dir $(lastword $(MAKEFILE_LIST)))/patches/fontconfig-[0-9]*.patch)))
+fontconfig_SUBDIR   := fontconfig-$(fontconfig_VERSION)
+fontconfig_FILE     := fontconfig-$(fontconfig_VERSION).tar.xz
+fontconfig_URL      := https://gitlab.freedesktop.org/api/v4/projects/890/packages/generic/fontconfig/$(fontconfig_VERSION)/$(fontconfig_FILE)
 
 # upstream version is 2.5.10
 # cannot use GH_CONF:
@@ -98,7 +106,7 @@ fftw_CHECKSUM := 5630c24cdeb33b131612f7eb4b1a9934234754f9f388ff8617458d0be6f239a
 fftw_PATCHES  := $(realpath $(sort $(wildcard $(dir $(lastword $(MAKEFILE_LIST)))/patches/fftw-[0-9]*.patch)))
 fftw_SUBDIR   := fftw-$(fftw_VERSION)
 fftw_FILE     := fftw-$(fftw_VERSION).tar.gz
-fftw_URL      := http://www.fftw.org/$(fftw_FILE)
+fftw_URL      := https://www.fftw.org/$(fftw_FILE)
 
 # upstream version is 3.38.0
 # needed by nip4 and vipsdisp

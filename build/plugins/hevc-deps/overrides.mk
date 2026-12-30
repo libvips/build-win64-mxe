@@ -7,8 +7,8 @@ IS_HEVC := $(true)
 # upstream version is 4.2
 # cannot use GH_CONF:
 # x265_GH_CONF  := Multicorewareinc/x265/releases
-x265_VERSION  := 4.3
-x265_CHECKSUM := 83c53e4c8bbb8f1e33ed59e10a7d621d1d7801ca853910c3eb41f038b8ffb121
+x265_VERSION  := 4.4
+x265_CHECKSUM := b33b181351b004994cc02a92b4d24f389c2d666caf5edb8a96a43422e0989aee
 x265_PATCHES  := $(realpath $(sort $(wildcard $(dir $(lastword $(MAKEFILE_LIST)))/patches/x265-[0-9]*.patch)))
 x265_SUBDIR   := x265_$(x265_VERSION)
 x265_FILE     := x265_$(x265_VERSION).tar.gz
