@@ -7,7 +7,7 @@ $(PKG)_PATCHES   = $(vips_PATCHES)
 $(PKG)_SUBDIR    = $(vips_SUBDIR)
 $(PKG)_FILE      = $(vips_FILE)
 $(PKG)_DEPS     := $(vips_DEPS) imagemagick matio openexr cfitsio \
-                   nifticlib poppler fftw openslide libjxl libraw
+                   nifticlib poppler fftw openslide libraw
 $(PKG)_OO_DEPS  := vips
 
 define $(PKG)_PRE_CONFIGURE
